@@ -4,32 +4,32 @@
 -e ./..
 
 # linear algebra and general data analysis
-numpy==1.22.0               # arrays, linear algebra
-pandas==1.2.3              # tabular data analysis
+numpy==1.26.4              # arrays, linear algebra
+pandas==2.3.3              # tabular data analysis
 
 # interactive computing
 jupyter==1.0.0             # for opening jupyter notebooks in binder
-tqdm==4.59.0                # progress bars 
+tqdm==4.67.1               # progress bars
 
 # plotting
-matplotlib==3.3.4          # general python plotting
-seaborn==0.11.1             # fancier plotting styles  # TODO: Check for removal
-folium==0.12.1              # plotting maps
-ipyleaflet==0.13.6          # plotting ipywidget maps
+matplotlib==3.11.2         # general python plotting
+seaborn==0.13.2            # fancier plotting styles
+folium==1.0.0              # plotting maps
+ipyleaflet==0.20.0         # plotting ipywidget maps
 
 # geospatial analysis requirements
 #  vector data
-geopandas==0.9.0           # manipulating geospatial vector data
-shapely==1.7.1             # working with vector shapes
-rtree==0.9.7               # efficiently querying polygon data
+geopandas==1.1.2           # manipulating geospatial vector data
+shapely==2.2.0             # working with vector shapes
+rtree==1.4.1               # efficiently querying polygon data
 descartes==1.1.0           # plotting geopandas vector data
 #  raster data
-rasterio==1.1.8     # opening and loading raster data (Note: version >= 1.2 requires unsetting PROJ_LIB environment variable which is set by fiona
-xarray==0.17.0              # useful data structures
-rioxarray==0.3.1           # adaptation of xarray for raterio. # TODO: Check for removal
+rasterio==1.4.4            # opening and loading raster data
+xarray==2026.9.0           # useful data structures
+rioxarray==0.19.0          # adaptation of xarray for rasterio
 
 # graph requirements
-networkx==2.5            # manipulating graph data
+networkx==2.8.8            # manipulating graph data
 
 # comparison to fragmentation metrics in binder
 pylandstats==2.2.1

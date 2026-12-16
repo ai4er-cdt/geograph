@@ -82,7 +82,10 @@ def ps_defaults(use_tex: bool = True) -> None:
         "image.cmap": "RdYlBu_r",
     }
     matplotlib.rcParams.update(p_general)
-    matplotlib.style.use("seaborn-colorblind")
+    style = "seaborn-v0_8-colorblind"
+    matplotlib.style.use(
+        style if style in matplotlib.style.available else "seaborn-colorblind"
+    )
 
     if use_tex and find_executable("latex"):
         p_setting = {

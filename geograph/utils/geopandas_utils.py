@@ -2,6 +2,7 @@
 from typing import Dict, List
 import geopandas as gpd
 import networkx as nx
+import pandas as pd
 import tqdm
 from geograph.utils.polygon_utils import (
     connect_with_interior_bulk,
@@ -131,4 +132,5 @@ def merge_diagonally_connected_polygons(df: gpd.GeoDataFrame) -> gpd.GeoDataFram
         new_nodes["class_label"].append(df["class_label"].loc[nodes[0]])
         new_nodes["geometry"].append(MultiPolygon(df["geometry"].loc[nodes].values))
 
-    return new_df.append(gpd.GeoDataFrame(new_nodes), ignore_index=True)
+    merged = gpd.GeoDataFrame(new_nodes, geometry="geometry", crs=df.crs)
+    return pd.concat([new_df, merged], ignore_index=True)
