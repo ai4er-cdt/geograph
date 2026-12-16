@@ -190,7 +190,7 @@ class GeoGraph:
     @property
     def bounds(self):
         """Return bounds of entire graph."""
-        return self.df.sindex.bounds
+        return self.df.total_bounds.tolist()
 
     @property
     def class_label(self):
@@ -656,7 +656,8 @@ class GeoGraph:
             nbrs = set(self.rtree.intersection(buff_poly_bounds))
             barrier_nbrs = {idx_dict[nbr] for nbr in barrier_indices.intersection(nbrs)}
             barriers_exist = len(barrier_nbrs) > 0
-            barrier_poly = self.df["geometry"].loc[barrier_nbrs].unary_union
+            if barriers_exist:
+                barrier_poly = self.df.geometry.loc[list(barrier_nbrs)].unary_union
             # Necessary to correct for the rtree returning iloc indexes
             nbrs = {idx_dict[nbr] for nbr in nbrs}
             for nbr in nbrs:
@@ -696,9 +697,12 @@ class GeoGraph:
                             # then diff will just return buff_poly.
                             diff = buff_poly - barrier_poly
                             if isinstance(diff, shapely.geometry.MultiPolygon):
-                                if len(diff) > 1:
-                                    bools = [poly.contains(repr_point) for poly in diff]
-                                    node_poly = diff[bools.index(True)]
+                                if len(diff.geoms) > 1:
+                                    node_poly = next(
+                                        poly
+                                        for poly in diff.geoms
+                                        if poly.contains(repr_point)
+                                    )
                                     if not node_poly.intersects(nbr_polygon):
                                         add_edge = False
                     if add_edge:
@@ -789,7 +793,7 @@ class GeoGraph:
         """
         components: List[set] = list(nx.connected_components(self.graph))
         if calc_polygons:
-            geom = [self.df["geometry"].loc[comp].unary_union for comp in components]
+            geom = [self.df.geometry.loc[list(comp)].unary_union for comp in components]
             gdf = gpd.GeoDataFrame(
                 {"geometry": geom, "class_label": -1}, crs=self.df.crs
             )
